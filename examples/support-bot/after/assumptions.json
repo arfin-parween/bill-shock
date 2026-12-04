@@ -1,0 +1,53 @@
+{
+  "_note": "Same traffic as before/assumptions.json. Token prices: claude.com/pricing, Oct 2026. SMS price is an assumed average; check your provider's per-country rates.",
+  "prices_usd_per_mtok": {
+    "claude-haiku-5-5": {"input": 0.10, "cache_write": 0.125, "cache_read": 0.01, "output": 0.50},
+    "claude-sonnet-5-5": {"input": 2.00, "cache_write": 2.50, "cache_read": 0.10, "output": 10.00}
+  },
+  "unit_prices_usd": {"sms": 0.08},
+  "budgets_usd_per_day": {"llm": 100},
+  "paths": [
+    {
+      "name": "POST /tickets/triage",
+      "model": "claude-haiku-5-5",
+      "budget": "llm",
+      "triggers_per_day": {"expected": 2000, "worst": null, "why": "30/min per API key, but many keys"},
+      "calls_per_trigger": {"expected": 5.5, "worst": 150},
+      "input_tokens": {"expected": 300, "worst": 1000},
+      "cached_input_tokens": 8000,
+      "output_tokens": {"expected": 15, "worst": 20}
+    },
+    {
+      "name": "POST /chat",
+      "model": "claude-sonnet-5-5",
+      "budget": "llm",
+      "triggers_per_day": {"expected": 4000, "worst": null, "why": "30/min per API key, but many keys"},
+      "input_tokens": {"expected": 2500, "worst": 40000},
+      "cached_input_tokens": 8000,
+      "output_tokens": {"expected": 400, "worst": 1024}
+    },
+    {
+      "name": "POST /agent/resolve",
+      "model": "claude-sonnet-5-5",
+      "budget": "llm",
+      "triggers_per_day": {"expected": 200, "worst": null, "why": "30/min per API key, but many keys"},
+      "calls_per_trigger": {"expected": 6, "worst": 8},
+      "input_tokens": {"expected": 4000, "worst": 20000},
+      "cached_input_tokens": 8000,
+      "output_tokens": {"expected": 800, "worst": 2048}
+    },
+    {
+      "name": "prompt cache writes",
+      "model": "claude-sonnet-5-5",
+      "budget": "llm",
+      "triggers_per_day": 576,
+      "cache_write_tokens": 8000
+    },
+    {
+      "name": "POST /login/otp",
+      "unit": "sms",
+      "triggers_per_day": {"expected": 1000, "worst": 3000},
+      "units_per_trigger": 1
+    }
+  ]
+}

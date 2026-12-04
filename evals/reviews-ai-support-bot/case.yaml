@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: reviews-ai-support-bot
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Claude identifies that the triage retry loop, the agent loop, the public endpoints,
+  the client-supplied chat history and the OTP SMS endpoint have no cost ceiling,
+  fixes each one while keeping the features, and reports normal-day and worst-day
+  cost before and after, with prices sourced and traffic assumptions labelled.

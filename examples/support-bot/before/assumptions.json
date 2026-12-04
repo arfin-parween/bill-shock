@@ -1,0 +1,38 @@
+{
+  "_note": "Traffic numbers are illustrative assumptions for the demo. Token prices: claude.com/pricing, Oct 2026. SMS price is an assumed average; check your provider's per-country rates.",
+  "prices_usd_per_mtok": {
+    "claude-opus-5-5": {"input": 4.00, "cache_write": 5.00, "cache_read": 0.20, "output": 20.00}
+  },
+  "unit_prices_usd": {"sms": 0.08},
+  "paths": [
+    {
+      "name": "POST /tickets/triage",
+      "model": "claude-opus-5-5",
+      "triggers_per_day": {"expected": 2000, "worst": null, "why": "public, no auth or rate limit"},
+      "calls_per_trigger": {"expected": 5.5, "worst": null, "why": "any number of tickets, retries JSON errors forever"},
+      "input_tokens": {"expected": 8300, "worst": null, "why": "ticket text not truncated"},
+      "output_tokens": {"expected": 15, "worst": 64000}
+    },
+    {
+      "name": "POST /chat",
+      "model": "claude-opus-5-5",
+      "triggers_per_day": {"expected": 4000, "worst": null, "why": "public, no auth or rate limit"},
+      "input_tokens": {"expected": 10500, "worst": null, "why": "client sends the whole history"},
+      "output_tokens": {"expected": 400, "worst": 64000}
+    },
+    {
+      "name": "POST /agent/resolve",
+      "model": "claude-opus-5-5",
+      "triggers_per_day": {"expected": 200, "worst": null, "why": "public, no auth or rate limit"},
+      "calls_per_trigger": {"expected": 6, "worst": null, "why": "loops until the model says RESOLVED"},
+      "input_tokens": {"expected": 12000, "worst": null, "why": "conversation grows every step"},
+      "output_tokens": {"expected": 800, "worst": 64000}
+    },
+    {
+      "name": "POST /login/otp",
+      "unit": "sms",
+      "triggers_per_day": {"expected": 1000, "worst": null, "why": "no cooldown, no country limit (SMS pumping)"},
+      "units_per_trigger": 1
+    }
+  ]
+}
