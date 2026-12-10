@@ -2,6 +2,8 @@
 
 **Day 2 of [30 Days of Claude Skills](https://github.com/arfin-parween/30-days-of-claude-skills)**
 
+![Before and after: the support bot's normal day costs $725 and its worst day has no limit; after the skill, $152 a normal day and at most $340 on the worst day](assets/before-after.png)
+
 Your AI built a support bot. It works. Its worst-case daily bill has **no limit**.
 
 `bill-shock` makes Claude find every code path that can run up a surprise cloud or AI bill, put a ceiling on each one, and show the cost before and after.
