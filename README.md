@@ -76,6 +76,10 @@ Python 3.8+ for the two scripts (standard library only). The skill itself works 
 - Estimates are only as good as their assumptions. The skill asks for your real traffic and current prices, and labels anything it had to assume.
 - A budget in code is a backstop, not a substitute for a spend limit in your provider's console. Set both.
 
+## Contributing
+
+Contributions are welcome, including your first one. [CONTRIBUTING.md](CONTRIBUTING.md) shows how to set up and check a change.
+
 ## License
 
 MIT
